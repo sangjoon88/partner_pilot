@@ -106,19 +106,21 @@ def main():
                     selected_index = i
                     break
 
+            # selectbox 변경 시 호출되는 콜백
+            def on_company_change():
+                selected = st.session_state.company_selector
+                if selected:
+                    st.session_state.selected_company_id = selected.id
+                    st.session_state.current_page = 'detail'
+
             selected_company = st.selectbox(
                 "업체 선택",
                 options=companies,
                 index=selected_index,
                 format_func=lambda x: x.name,
-                key="company_selector"
+                key="company_selector",
+                on_change=on_company_change
             )
-
-            # 선택 변경 시 업데이트
-            if selected_company and selected_company.id != st.session_state.selected_company_id:
-                st.session_state.selected_company_id = selected_company.id
-                st.session_state.current_page = 'detail'
-                st.rerun()
 
             # 삭제 버튼
             if selected_company:
