@@ -95,32 +95,26 @@ def main():
         if companies:
             st.subheader("업체 목록")
 
-            # 현재 선택된 업체 인덱스 가져오기
+            # selected_company_id: 상세보기 페이지 전용 (버튼으로 변경됨)
             if 'selected_company_id' not in st.session_state:
                 st.session_state.selected_company_id = companies[0].id if companies else None
 
-            # 선택된 업체 찾기
-            selected_index = 0
-            for i, comp in enumerate(companies):
-                if comp.id == st.session_state.selected_company_id:
-                    selected_index = i
-                    break
+            # 업체 선택 - 단순 표시용
+            company_options = {comp.name: comp for comp in companies}
 
-            # selectbox 변경 시 호출되는 콜백
-            def on_company_change():
-                selected = st.session_state.company_selector
-                if selected:
-                    st.session_state.selected_company_id = selected.id
-                    st.session_state.current_page = 'detail'
-
-            selected_company = st.selectbox(
+            selected_name = st.selectbox(
                 "업체 선택",
-                options=companies,
-                index=selected_index,
-                format_func=lambda x: x.name,
-                key="company_selector",
-                on_change=on_company_change
+                options=list(company_options.keys())
             )
+
+            # selectbox에서 선택한 업체로 상세 페이지 이동
+            if st.button("이동", key="sidebar_goto", use_container_width=True):
+                selected_company = company_options[selected_name]
+                st.session_state.selected_company_id = selected_company.id
+                st.session_state.current_page = 'detail'
+                st.rerun()
+
+            selected_company = company_options[selected_name]
 
             # 삭제 버튼
             if selected_company:
