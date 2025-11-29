@@ -1,0 +1,11 @@
+streamlit
+anthropic
+pandas
+requests
+python-dotenv
+beautifulsoup4
+yfinance
+sqlalchemy
+plotly
+feedparser
+apscheduler
